@@ -57,10 +57,6 @@
                 date: document.getElementById('date').value
             };
 
-            if (date.date < todayStr) {
-                document.getElementById('message').innerHTML = '<span style="color:red;">Нельзя выбрать прошедшую дату!<span/>';
-                return;
-            }
             const SCRIPT_URL = "ТВОЯ_ССЫЛКА_НА_APPS_SCRIPT";
             fetch(SCRIPT_URL, {
                 method: 'POST',
