@@ -43,11 +43,11 @@
     <script>
         const today = new Date();
         const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2,'0');
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
         const dd = String(today.getDate()).padStart(2, '0');
         const todayStr = `${yyyy}-${mm}-${dd}`;
 
-        document.getElementById('date').setAttribute('min', todayStr);  
+        document.getElementById('date').setAttribute('min', todayStr);
         document.getElementById('myForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const data = {
@@ -56,6 +56,11 @@
                 role: document.getElementById('role').value,
                 date: document.getElementById('date').value
             };
+
+            if (date.date < todayStr) {
+                document.getElementById('message').innerHTML = '<span style="color:red;">Нельзя выбрать прошедшую дату!<span/>';
+                return;
+            }
             const SCRIPT_URL = "ТВОЯ_ССЫЛКА_НА_APPS_SCRIPT";
             fetch(SCRIPT_URL, {
                 method: 'POST',
@@ -63,10 +68,10 @@
                 headers: { 'Content-Type': 'text/plain' },
                 body: JSON.stringify(data)
             }).then(() => {
-                document.getElementById('message').innerHTML = '<span style="color:green;">✅ Вы успешно записаны!</span>';
+                document.getElementById('message').innerHTML = '<span style="color:green;">Вы успешно записаны</span>';
                 document.getElementById('myForm').reset();
             }).catch(err => {
-                document.getElementById('message').innerHTML = '<span style="color:red;">❌ Ошибка отправки</span>';
+                document.getElementById('message').innerHTML = '<span style="color:red;">Ошибка отправки</span>';
             });
         });
     </script>
